@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How was your visit?</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{
+    --paper:#FBF6EC; --card:#FFFFFF; --ink:#111A2B; --muted:#5C6478;
+    --amber:#E8A33D; --teal:#0F5F5C; --line:#E7DFCF; --soft:#F4EEE1;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:22px 18px 28px;}
+  .wrap{width:100%;max-width:520px}
+  .brand{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:18px}
+  .mark{width:22px;height:22px;border-radius:6px;background:var(--ink);position:relative;flex:none}
+  .mark:after{content:"";position:absolute;inset:6px;border-radius:2px;
+    background:linear-gradient(90deg,var(--amber) 0 40%,transparent 40% 60%,var(--amber) 60% 100%)}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;line-height:1.15;margin:0 0 6px}
+  .shop{color:var(--muted);font-size:15px;margin:0 0 22px}
+  .stars{display:flex;justify-content:space-between;gap:6px;margin:8px 0 4px}
+  .star{flex:1;background:none;border:0;padding:8px 0;font-size:46px;line-height:1;color:#DCD3C2;
+    cursor:pointer;transition:transform .12s ease,color .12s ease}
+  .star:active{transform:scale(.92)}
+  .star.on{color:var(--amber)}
+  .hint{color:var(--muted);font-size:13px;margin:2px 0 0}
+  .panel{display:none;margin-top:22px}
+  .panel.show{display:block;animation:rise .22s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .langs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+  .lang{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;
+    padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  .lang.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    font-weight:600;margin:0 0 10px}
+  .tpl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px;
+    margin-bottom:10px;font-size:15px;line-height:1.5}
+  .tpl .copy{margin-top:10px;display:inline-block;border:1px solid var(--line);background:var(--soft);
+    color:var(--ink);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  .tpl .copy.done{background:var(--teal);border-color:var(--teal);color:#fff}
+  .own{background:var(--card);border:1px dashed #C9BFA9;border-radius:16px;padding:14px 15px;margin-bottom:10px}
+  .own textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+    font:inherit;font-size:15px;color:var(--ink);resize:vertical;background:#fff}
+  .own .copy{margin-top:10px;display:inline-block;border:1px solid var(--line);background:var(--soft);
+    color:var(--ink);border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  .go{display:block;width:100%;margin-top:16px;background:var(--ink);color:#fff;border:0;border-radius:14px;
+    padding:16px;font-size:16px;font-weight:600;text-decoration:none;text-align:center}
+  .go.secondary{background:var(--teal)}
+  .small{font-size:12px;color:var(--muted);line-height:1.5;margin-top:14px}
+  .foot{margin-top:auto;padding-top:26px;font-size:11px;color:var(--muted);text-align:center;letter-spacing:.04em}
+  .back{border:0;background:none;color:var(--muted);font-size:13px;padding:10px 0;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><span class="mark"></span> Review QR</div>
+
+  <section id="step1">
+    <h1>How was your visit?</h1>
+    <p class="shop" id="shopName">Tap a star to begin.</p>
+    <div class="stars" id="stars">
+      <button class="star" data-v="1" aria-label="1 star">★</button>
+      <button class="star" data-v="2" aria-label="2 stars">★</button>
+      <button class="star" data-v="3" aria-label="3 stars">★</button>
+      <button class="star" data-v="4" aria-label="4 stars">★</button>
+      <button class="star" data-v="5" aria-label="5 stars">★</button>
+    </div>
+    <p class="hint">Every rating opens the same Google review page. Nothing is filtered.</p>
+  </section>
+
+  <section class="panel" id="step2">
+    <div class="langs" id="langs">
+      <button class="lang" data-lang="en">English</button>
+      <button class="lang" data-lang="mr">मराठी</button>
+      <button class="lang" data-lang="hi">हिन्दी</button>
+    </div>
+    <p class="label" id="tplLabel">Pick a line, copy it, then paste it in Google</p>
+    <div id="tpls"></div>
+    <div class="own">
+      <p class="label" style="margin-bottom:8px" id="ownLabel">Or write your own</p>
+      <textarea id="ownText" placeholder="Type in any language..."></textarea>
+      <button class="copy" id="ownCopy">Copy</button>
+    </div>
+    <a class="go" id="goBtn" href="#" rel="noopener">Go to Google review page</a>
+    <p class="small" id="goHint">Paste your text in Google, pick the same stars there, and post.</p>
+    <button class="back" id="back">← change my rating</button>
+  </section>
+
+  <p class="foot">Review QR · not affiliated with Google</p>
+</div>
+
+<script>
+(function () {
+  var params = new URLSearchParams((location.hash || "").replace(/^#/, ""));
+  var placeId = params.get("p") || "";
+  var reviewUrl = params.get("u") ? atob(params.get("u").replace(/-/g, "+").replace(/_/g, "/")) : "";
+  var shop = params.get("n") || "";
+  if (!reviewUrl && placeId) {
+    reviewUrl = "https://search.google.com/local/writereview?placeid=" + encodeURIComponent(placeId);
+  }
+
+  if (shop) document.getElementById("shopName").textContent = shop;
+  else document.getElementById("shopName").textContent = "Tap a star to begin.";
+
+  var goBtn = document.getElementById("goBtn");
+  if (reviewUrl) goBtn.href = reviewUrl;
+
+  var T = {
+    en: {
+      label: "Pick a line, copy it, then paste it in Google",
+      own: "Or write your own",
+      ph: "Type in any language...",
+      t: {
+        1: ["I had a bad experience here. I waited a long time and nobody seemed to notice.",
+            "Not what I expected. The service felt rushed and I left without getting what I came for.",
+            "I came in with a problem and left with the same problem. I hope it gets better."],
+        2: ["It was not great. The wait was longer than I expected.",
+            "Things took longer than promised and I had to ask twice.",
+            "The staff were busy and it was hard to get help. It could be better."],
+        3: ["It was okay. Nothing bad, but nothing special either.",
+            "Fine for what I needed. A little slow, but it worked out.",
+            "Average visit. Some things could be smoother."],
+        4: ["Good visit overall. A small wait, but the staff were helpful.",
+            "Happy with the service. Just a couple of small things could be better.",
+            "Good quality and fair prices. I would come back."],
+        5: ["Really happy with my visit. The staff were helpful and everything went smoothly.",
+            "Great experience. Quick, friendly and exactly what I needed.",
+            "I will come back. Easy visit, no trouble at all."]
+      }
+    },
+    mr: {
+      label: "एक वाक्य निवडा, कॉपी करा आणि गूगलमध्ये पेस्ट करा",
+      own: "किंवा स्वतः लिहा",
+      ph: "कोणत्याही भाषेत लिहा...",
+      t: {
+        1: ["माझा अनुभव चांगला नव्हता. खूप वेळ थांबावं लागला आणि लक्षही दिलं गेलं नाही.",
+            "अपेक्षेप्रमाणे झालं नाही. काम घाईत झालं आणि मला हवं ते मिळालं नाही.",
+            "एक समस्या घेऊन आलो आणि तीच घेऊन गेलो. पुढच्या वेळी सुधारेल अशी आशा आहे."],
+        2: ["फारसं चांगलं नव्हतं. अपेक्षेपेक्षा जास्त वेळ थांबावं लागलं.",
+            "सांगितलेल्या वेळेपेक्षा जास्त वेळ लागला आणि दोन वेळा विचारावं लागलं.",
+            "कर्मचारी व्यस्त होते आणि मदत मिळायला त्रास झाला. सुधारणा होऊ शकते."],
+        3: ["ठीक होतं. वाईट काही नाही, पण खासही काही नाही.",
+            "मला हवं ते मिळालं. थोडा उशीर झाला पण काम झालं.",
+            "साधारण भेट. काही गोष्टी अजून सोप्या होऊ शकतात."],
+        4: ["एकूण भेट चांगली होती. थोडा वेळ थांबावं लागला, पण कर्मचारी मदतीचे होते.",
+            "सेवा चांगली वाटली. काही छोट्या गोष्टी सुधारता येतील.",
+            "गुणवत्ता चांगली आणि भाव योग्य. मी पुन्हा येईन."],
+        5: ["माझी भेट खूप छान झाली. कर्मचारी मदतीचे होते आणि सगळं सुरळीत पार पडलं.",
+            "उत्तम अनुभव. वेगळं काम, चांगली वागणूक आणि मला हवं तेच मिळालं.",
+            "मी पुन्हा इथेच येईन. सोपी भेट, कसलाही त्रास नाही."]
+      }
+    },
+    hi: {
+      label: "एक पंक्ति चुनें, कॉपी करें और गूगल में पेस्ट करें",
+      own: "या खुद लिखें",
+      ph: "किसी भी भाषा में लिखें...",
+      t: {
+        1: ["मेरा अनुभव अच्छा नहीं रहा। बहुत देर तक इंतज़ार करना पड़ा और किसी ने ध्यान भी नहीं दिया।",
+            "जैसा सोचा था वैसा नहीं हुआ। काम जल्दबाज़ी में हुआ और मुझे वह नहीं मिला जिसके लिए आया था।",
+            "एक दिक्कत लेकर आया था और वही लेकर गया। उम्मीद है अगली बार बेहतर होगा।"],
+        2: ["खास अच्छा नहीं रहा। जितना सोचा था उससे ज़्यादा इंतज़ार करना पड़ा।",
+            "बताए गए समय से ज़्यादा लगा और दो बार पूछना पड़ा।",
+            "स्टाफ व्यस्त था और मदद मिलने में दिक्कत हुई। सुधार की गुंजाइश है।"],
+        3: ["ठीक-ठाक रहा। कोई दिक्कत नहीं, पर कुछ खास भी नहीं।",
+            "जो चाहिए था वह मिल गया। थोड़ी देर हुई पर काम हो गया।",
+            "सामान्य विज़िट। कुछ चीज़ें और आसान हो सकती हैं।"],
+        4: ["कुल मिलाकर अच्छा रहा। थोड़ा इंतज़ार करना पड़ा, पर स्टाफ मददगार था।",
+            "सेवा अच्छी लगी। कुछ छोटी चीज़ें बेहतर हो सकती थीं।",
+            "क्वालिटी अच्छी और दाम ठीक। मैं दोबारा आऊंगा।"],
+        5: ["मेरी विज़िट बहुत अच्छी रही। स्टाफ मददगार था और सब कुछ आसानी से हो गया।",
+            "बढ़िया अनुभव। तेज़ काम, अच्छा व्यवहार और जो चाहिए था वही मिला।",
+            "मैं यहाँ दोबारा आऊंगा। आसान विज़िट, कोई परेशानी नहीं।"]
+      }
+    }
+  };
+
+  var rating = 0;
+  var lang = localStorage.getItem("rq_lang") || "en";
+  if (!T[lang]) lang = "en";
+
+  function copyText(text, btn) {
+    var done = function () {
+      var old = btn.textContent;
+      btn.textContent = "Copied";
+      btn.classList.add("done");
+      setTimeout(function () { btn.textContent = old; btn.classList.remove("done"); }, 1600);
+      goBtn.classList.add("secondary");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+    } else {
+      fallback(text, done);
+    }
+  }
+
+  function fallback(text, done) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "absolute";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+
+  function paint() {
+    var d = T[lang];
+    document.getElementById("tplLabel").textContent = d.label;
+    document.getElementById("ownLabel").textContent = d.own;
+    document.getElementById("ownText").placeholder = d.ph;
+    var box = document.getElementById("tpls");
+    box.innerHTML = "";
+    d.t[rating].forEach(function (line) {
+      var el = document.createElement("div");
+      el.className = "tpl";
+      var p = document.createElement("div");
+      p.textContent = line;
+      var b = document.createElement("button");
+      b.className = "copy";
+      b.textContent = "Copy";
+      b.onclick = function () { copyText(line, b); };
+      el.appendChild(p);
+      el.appendChild(b);
+      box.appendChild(el);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".lang"), function (x) {
+      x.classList.toggle("on", x.getAttribute("data-lang") === lang);
+    });
+  }
+
+  document.getElementById("stars").addEventListener("click", function (e) {
+    var b = e.target.closest(".star");
+    if (!b) return;
+    rating = parseInt(b.getAttribute("data-v"), 10);
+    Array.prototype.forEach.call(document.querySelectorAll(".star"), function (s) {
+      s.classList.toggle("on", parseInt(s.getAttribute("data-v"), 10) <= rating);
+    });
+    document.getElementById("step1").style.display = "none";
+    document.getElementById("step2").classList.add("show");
+    paint();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("langs").addEventListener("click", function (e) {
+    var b = e.target.closest(".lang");
+    if (!b) return;
+    lang = b.getAttribute("data-lang");
+    localStorage.setItem("rq_lang", lang);
+    paint();
+  });
+
+  document.getElementById("ownCopy").onclick = function () {
+    var t = document.getElementById("ownText").value.trim();
+    if (!t) { document.getElementById("ownText").focus(); return; }
+    copyText(t, this);
+  };
+
+  document.getElementById("back").onclick = function () {
+    document.getElementById("step2").classList.remove("show");
+    document.getElementById("step1").style.display = "block";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+})();
+</script>
+</body>
+</html>
