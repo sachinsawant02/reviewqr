@@ -171,12 +171,21 @@
     return out;
   }
 
+  var UI = {
+    en: {go:"Go to Google review page", hint:"Paste your text in Google, pick the same stars there, and post.", back:"\u2190 change my rating", copy:"Copy"},
+    mr: {go:"\u0917\u0942\u0917\u0932 \u0930\u093f\u0935\u094d\u0939\u094d\u092f\u0942 \u092a\u0947\u091c\u0935\u0930 \u091c\u093e", hint:"\u0924\u0941\u092e\u091a\u093e \u092e\u091c\u0915\u0942\u0930 \u0917\u0942\u0917\u0932\u092e\u0927\u094d\u092f\u0947 \u092a\u0947\u0938\u094d\u091f \u0915\u0930\u093e, \u0924\u093f\u0925\u0947\u091a \u0924\u0947\u091a \u0938\u094d\u091f\u093e\u0930 \u0928\u093f\u0935\u0921\u093e \u0906\u0923\u093f \u092a\u094b\u0938\u094d\u091f \u0915\u0930\u093e.", back:"\u2190 \u092e\u093e\u091d\u0902 \u0930\u0947\u091f\u093f\u0902\u0917 \u092c\u0926\u0932\u093e", copy:"\u0915\u0949\u092a\u0940"},
+    hi: {go:"\u0917\u0942\u0917\u0932 \u0930\u093f\u0935\u094d\u092f\u0942 \u092a\u0947\u091c \u092a\u0930 \u091c\u093e\u090f\u0902", hint:"\u0905\u092a\u0928\u093e \u091f\u0947\u0915\u094d\u0938\u094d\u091f \u0917\u0942\u0917\u0932 \u092e\u0947\u0902 \u092a\u0947\u0938\u094d\u091f \u0915\u0930\u0947\u0902, \u0935\u0939\u0940\u0902 \u0935\u0939\u0940 \u0938\u094d\u091f\u093e\u0930 \u091a\u0941\u0928\u0947\u0902 \u0914\u0930 \u092a\u094b\u0938\u094d\u091f \u0915\u0930\u0947\u0902\u0964", back:"\u2190 \u092e\u0947\u0930\u0940 \u0930\u0947\u091f\u093f\u0902\u0917 \u092c\u0926\u0932\u0947\u0902", copy:"\u0915\u0949\u092a\u0940"}
+  };
+
   function paint() {
     var d = T.generic[lang];
     document.getElementById("tplLabel").textContent = d.label;
     document.getElementById("ownLabel").textContent = d.own;
     document.getElementById("ownText").placeholder = d.ph;
     document.getElementById("moreLabel").textContent = d.more;
+    document.getElementById("goBtn").textContent = UI[lang].go;
+    document.getElementById("goHint").textContent = UI[lang].hint;
+    document.getElementById("back").textContent = UI[lang].back;
     var box = document.getElementById("tpls");
     box.innerHTML = "";
     current = linesFor();
@@ -187,7 +196,7 @@
       p.textContent = line;
       var b = document.createElement("button");
       b.className = "copy";
-      b.textContent = "Copy";
+      b.textContent = UI[lang].copy;
       b.onclick = function () { copyText(line, b); };
       el.appendChild(p);
       el.appendChild(b);
